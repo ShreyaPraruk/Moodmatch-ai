@@ -1,45 +1,85 @@
-# 🎧 MoodMatch AI
-
-MoodMatch AI is a simple semantic search application that finds moods similar to how a user feels.
-
-It converts text into embeddings using a transformer model, stores them in the Endee vector database, and retrieves the most similar results based on cosine similarity.
-
-The project also includes a Streamlit web interface for easy interaction.
+# 🎧 MoodMatch AI  
+**Semantic Mood Search using Endee Vector Database**
 
 ---
 
-## 🚀 What This Project Does
+## 📌 Project Overview
 
-Example:
+MoodMatch AI is an end-to-end semantic search system that understands how a user feels and retrieves emotionally similar statements.
 
-User types:
-"I feel lonely"
+Instead of matching keywords, the system captures the *meaning* of the sentence using embeddings.  
+These embeddings are stored and searched efficiently using the Endee vector database.
 
-System understands the meaning (not just keywords) and returns similar emotional statements like:
-
-- I feel lonely and miss someone  
-- I feel lost in life  
-- I feel empty inside  
+The project demonstrates how modern AI applications combine language models with vector search infrastructure to build intelligent retrieval systems.
 
 ---
 
-## 🧠 How It Works
+## ❓ Problem Statement
 
-1. Sentences are converted into vectors using `sentence-transformers`.
-2. These vectors are stored inside Endee.
-3. When a user enters a new feeling, it is also converted to a vector.
-4. Endee finds the closest vectors using similarity search.
-5. Top matches are displayed.
+Human emotions are complex and often expressed in many different ways.
+
+For example:
+
+"I feel lonely"  
+"I feel empty inside"  
+"I miss someone badly"
+
+Traditional keyword search may fail because the exact words are different.
+
+The challenge is to **understand similarity in meaning**, not similarity in words.
+
+MoodMatch AI solves this using embedding-based semantic search.
 
 ---
 
-## 🧱 Architecture
+## 🧠 System Design / Technical Approach
+
+The system follows a retrieval pipeline:
 
 User Input  
-→ Embedding Model  
-→ Endee Vector Database  
-→ Similarity Search  
-→ Display Results  
+→ Convert to embedding  
+→ Search similar embeddings in Endee  
+→ Retrieve top matches  
+→ Display results
+
+### Step-by-step process
+
+1. A transformer model converts sentences into dense vectors.
+2. These vectors are stored in Endee.
+3. When a new query is entered, it is also converted into a vector.
+4. Endee performs cosine similarity search.
+5. The most similar results are returned to the user.
+
+---
+
+## 🗄️ How Endee is Used
+
+Endee acts as the **core vector storage and retrieval engine**.
+
+It is responsible for:
+
+- Storing embeddings  
+- Managing the vector index  
+- Performing fast nearest-neighbor search  
+- Returning ranked matches  
+
+### Operations used in this project
+
+- `create_index` → define vector space  
+- `upsert` → insert mood embeddings  
+- `query` → retrieve top-k similar vectors  
+
+Without Endee, efficient similarity search at scale would not be possible.
+
+---
+
+## 🖥️ Features
+
+- Semantic understanding of user emotions  
+- Top-k similarity retrieval  
+- Streamlit web interface  
+- CLI alternative  
+- Clean modular design  
 
 ---
 
@@ -51,59 +91,80 @@ User Input
 - Streamlit  
 
 ---
+## 📂 Project Structure
+moodmatch/
+│
+├── app.py # Streamlit user interface
+├── main.py # Terminal interface
+├── embedder.py # Embedding generation
+├── endee_client.py # Communication with Endee
+├── create_index.py # Create vector index
+├── insert_moods.py # Insert dataset
+├── requirements.txt
+└── README.md
+
 
 ---
 
-## ⚙️ Setup Instructions
+## ⚙️ Setup & Execution Instructions
 
 ### 1️⃣ Install dependencies
 
-
-### 2️⃣ Create index
-
-
-### 3️⃣ Insert data
-
-
-### 4️⃣ Run Streamlit app
-
+pip install -r requirements.txt
 
 ---
 
-## 💻 Alternative: Run in Terminal
+### 2️⃣ Create the index
 
-
----
-
-## ✨ Example Queries
-
-Try typing:
-
-- I feel lonely  
-- I am stressed  
-- I am happy  
-- I feel nervous  
+python create_index.py
 
 ---
 
-## 🎯 Key Learning Outcomes
+### 3️⃣ Insert mood dataset
 
-This project demonstrates:
-
-- how embeddings work  
-- how vector databases store meaning  
-- how similarity search is performed  
-- how to build an end-to-end AI pipeline  
-- how to expose ML systems via UI  
+python insert_moods.py
 
 ---
 
-## 🚧 Future Improvements
+### 4️⃣ Run the Streamlit application
 
-- Add larger dataset  
-- Support custom mood insertion  
-- Add filtering by categories  
-- Deploy online  
+streamlit run app.py
+
+---
+
+## 💻 Run in Terminal (Optional)
+
+python main.py
+
+---
+
+## ✨ Example
+
+Input:I feel lonely
+
+Output:
+- I feel lonely and miss someone  
+- I feel lost in life  
+- I feel empty inside  
+
+---
+
+## 🎯 What This Project Demonstrates
+
+- Understanding of embeddings  
+- Vector database integration  
+- Similarity search  
+- Retrieval pipelines  
+- Building AI applications end-to-end  
+
+---
+
+## 🚧 Future Enhancements
+
+- Larger and dynamic datasets  
+- User mood submission  
+- Filtering & categories  
+- Online deployment  
 
 ---
 
@@ -112,5 +173,6 @@ This project demonstrates:
 Shreya P
 
 
-## 📂 Project Structure
+
+
 
